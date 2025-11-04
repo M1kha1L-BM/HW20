@@ -1,0 +1,31 @@
+CXX = g++
+CXXFLAGS = -std=c++17 -Wall -Wextra
+TARGET = chat
+
+SRC = main.cpp Chat.cpp User.cpp Message.cpp Network.cpp SystemInfo.cpp
+OBJ = $(SRC:.cpp=.o)
+
+# Определяем платформу
+ifeq ($(OS),Windows_NT)
+	LIBS = -lws2_32
+	RM = del /Q
+	EXE = .exe
+else
+	LIBS =
+	RM = rm -f
+	EXE =
+endif
+
+all: $(TARGET)$(EXE)
+
+$(TARGET)$(EXE): $(OBJ)
+	$(CXX) $(CXXFLAGS) -o $@ $^ $(LIBS)
+
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+run: $(TARGET)$(EXE)
+	./$(TARGET)$(EXE)
+
+clean:
+	$(RM) $(OBJ) $(TARGET)$(EXE)
